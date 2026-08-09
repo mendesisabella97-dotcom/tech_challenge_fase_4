@@ -1,15 +1,16 @@
-# Ambientes virtuais
-.venv/
-.venv_arm/
-.venv_quebrado/
-venv/
+# Por padrão ignora tudo...
+*
 
-# Python
-__pycache__/
-*.pyc
-
-# VSCode / Jupyter
-.ipynb_checkpoints/
-
-# macOS
-.DS_Store
+# ...e libera apenas o necessário para rodar o modelo.
+# Para subir um arquivo novo, acrescente uma linha com ! na frente.
+!.gitignore
+!app2.py
+!pipeline.py
+!requirements.txt
+!forest1.joblib
+!preprocessador.joblib
+!Obesity.csv
+!df_final.csv
+!obesity_train.csv
+!obesity_test.csv
+!Tech_Challenge_fase_4_final.ipynb

@@ -1,6 +1,0 @@
-{
-  "python.defaultInterpreterPath": "${workspaceFolder}/.venv_arm/bin/python",
-  "jupyter.kernels.excludePythonEnvironments": [
-    "${workspaceFolder}/.venv/bin/python"
-  ]
-}
