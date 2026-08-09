@@ -1,0 +1,15 @@
+# Ambientes virtuais
+.venv/
+.venv_arm/
+.venv_quebrado/
+venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# VSCode / Jupyter
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
