@@ -87,11 +87,25 @@ preprocessador = ColumnTransformer(
 
 from sklearn.pipeline import Pipeline
 
+preprocessador.set_output(
+    transform="pandas"
+)
+
 pipeline_preprocessamento = Pipeline([("preprocessamento",preprocessador)
     ])
 
 
 import joblib
+import pandas as pd
+from sklearn.model_selection import train_test_split
+
+# Mesmo recorte de treino do notebook: sem isso o arquivo sai sem ajuste
+SEED = 42
+
+df = pd.read_csv("df_final.csv")
+df_train, df_test = train_test_split(df, test_size=0.2, random_state=SEED)
+
+pipeline_preprocessamento.fit(df_train)
 
 joblib.dump(
     pipeline_preprocessamento,

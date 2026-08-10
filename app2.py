@@ -21,6 +21,20 @@ CAMINHO_MODELO = (
     BASE_DIR / "forest1.joblib"
 )
 
+def classifica_imc(valor):
+    if valor < 18.5:
+        return "abaixo do peso"
+    if valor < 25:
+        return "peso normal"
+    if valor < 30:
+        return "sobrepeso"
+    if valor < 35:
+        return "obesidade grau I"
+    if valor < 40:
+        return "obesidade grau II"
+    return "obesidade grau III"
+
+
 @st.cache_resource
 def carregar_artefatos():
     pipeline = joblib.load(
@@ -50,10 +64,10 @@ st.write('Idade')
 input_Age = float(st.slider('Selecione sua idade:', 14, 61))
 
 st.write('Altura')
-input_Height = float(st.number_input('Qual sua altura (em metros)?'))
+input_Height = float(st.number_input('Qual sua altura (em metros)?', min_value=1.30, max_value=2.20, step=0.01))
 
 st.write('Peso')
-input_Weight = float(st.number_input('Qual seu peso (em quilogramas)?'))
+input_Weight = float(st.number_input('Qual seu peso (em quilogramas)?', min_value=30.0, max_value=250.0, step=0.5))
 
 st.write('## Histórico familiar')
 input_family_history = st.radio('Algum membro da família sofreu ou sofre de excesso de peso?', ['Sim', 'Não'], index = 0)
@@ -201,10 +215,6 @@ if st.button("Enviar dados do paciente"):
         paciente_transformado
     )[0]
 
-    probabilidade = modelo.predict_proba(
-        paciente_transformado
-    )[0, 1]
-
     if resultado == 0:
         st.success(
             "Paciente sem indicação de obesidade."
@@ -212,4 +222,31 @@ if st.button("Enviar dados do paciente"):
     else:
         st.error(
             "Paciente com indicação de obesidade."
+        )
+
+    # IMC entra como âncora objetiva junto da avaliação do modelo
+    imc = input_Weight / input_Height ** 2
+
+    st.metric(
+        "IMC calculado",
+        f"{imc:.1f}",
+        classifica_imc(imc),
+        delta_color="off"
+    )
+
+    # Sinaliza quando a medida objetiva e o modelo apontam para lados diferentes
+    if imc >= 30 and resultado == 0:
+        st.warning(
+            f"**Divergência entre o IMC e o modelo.** O IMC de {imc:.1f} já "
+            f"caracteriza {classifica_imc(imc)}, mas o modelo não indicou "
+            "obesidade. O perfil de hábitos informado é raro na base de "
+            "treinamento para esse peso, o que reduz a confiança da estimativa. "
+            "Prevaleça a avaliação clínica."
+        )
+    elif imc < 30 and resultado == 1:
+        st.warning(
+            f"**Divergência entre o IMC e o modelo.** O IMC de {imc:.1f} "
+            f"corresponde a {classifica_imc(imc)}, mas o perfil de hábitos "
+            "informado é o de pacientes com obesidade na base. Trate como "
+            "sinal de risco para acompanhamento, não como diagnóstico."
         )

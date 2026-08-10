@@ -5,6 +5,7 @@
 # Para subir um arquivo novo, acrescente uma linha com ! na frente.
 !.gitignore
 !app2.py
+!dashboard.py
 !pipeline.py
 !requirements.txt
 !forest1.joblib
