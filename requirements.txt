@@ -1,7 +1,9 @@
-# scikit-learn fica travado: e a versao que serializou os .joblib
-scikit-learn==1.6.1
+# scikit-learn travado na versao que serializou os .joblib.
+# A 1.9.0 tem wheel pronto para Python 3.11 a 3.14 (a 1.6.1 nao tinha para 3.14
+# e o servidor compilava do fonte, levando 45 minutos e quebrando o app).
+scikit-learn==1.9.0
 
-# as demais em faixa, para o pip usar wheel pronto em vez de compilar
+# as demais em faixa, para o pip usar wheel pronto
 numpy>=1.26,<3
 pandas>=2.2,<3
 scipy>=1.11
